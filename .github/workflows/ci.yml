@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    name: .NET
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: netdocu_test
+          POSTGRES_USER: netdocu
+          POSTGRES_PASSWORD: netdocu_dev_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U netdocu -d netdocu_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=netdocu_test;Username=netdocu;Password=netdocu_dev_password
+      ASPNETCORE_ENVIRONMENT: Test
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      RUN_TESTCONTAINERS: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore NetDocu.sln
+
+      - name: Build
+        run: dotnet build NetDocu.sln --configuration Release --no-restore
+
+      - name: Test
+        shell: bash
+        run: |
+          mapfile -t test_projects < <(find tests -name '*.csproj' -print 2>/dev/null | sort)
+          if [ "${#test_projects[@]}" -eq 0 ]; then
+            echo "No test projects found under tests/."
+            exit 0
+          fi
+
+          for project in "${test_projects[@]}"; do
+            dotnet test "$project" --configuration Release --logger "trx;LogFileName=$(basename "$project" .csproj).trx" --results-directory TestResults
+          done
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-test-results
+          path: TestResults/**/*.trx
+          if-no-files-found: ignore
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    if: hashFiles('frontend/package.json') != ''
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        shell: bash
+        run: npm run lint --if-present
+
+      - name: Test
+        shell: bash
+        run: npm run test --if-present -- --run
+
+      - name: Build
+        run: npm run build --if-present

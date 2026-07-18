@@ -1,0 +1,6 @@
+@NetDocu.Api_HostAddress = http://localhost:5041
+
+GET {{NetDocu.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
