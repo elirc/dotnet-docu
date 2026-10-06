@@ -18,11 +18,11 @@
 | Order | File | Look for |
 | --- | --- | --- |
 | 1 | [IAppDbContext](../../../src/NetDocu.Application/Abstractions/IAppDbContext.cs#L8-L14) | Persistence abstraction. |
-| 2 | [AppDbContext](../../../src/NetDocu.Infrastructure/Persistence/AppDbContext.cs#L12-L124) | Mapping, query filters, concurrency token. |
+| 2 | [AppDbContext](../../../src/NetDocu.Infrastructure/Persistence/AppDbContext.cs#L12-L124) | Mapping, query filters, concurrency token (configured but never incremented: see [risk register](../08-reference/risk-register.md)). |
 | 3 | [ListEnvelopesQuery](../../../src/NetDocu.Application/Envelopes/ListEnvelopesQuery.cs#L9-L58) | Query composition and paging. |
 | 4 | [ApiExceptionMiddleware](../../../src/NetDocu.Api/Services/ApiExceptionMiddleware.cs#L21-L55) | Error contract. |
 | 5 | [IdentityService](../../../src/NetDocu.Infrastructure/Auth/IdentityService.cs#L15-L94) | Auth lifecycle. |
-| 6 | [SigningHappyPathTests](../../../tests/NetDocu.Api.IntegrationTests/SigningHappyPathTests.cs#L10-L64) | End-to-end API proof. |
+| 6 | [SigningHappyPathTests](../../../tests/NetDocu.Api.IntegrationTests/SigningHappyPathTests.cs#L10-L65) | End-to-end API proof. |
 
 ## Senior Path
 

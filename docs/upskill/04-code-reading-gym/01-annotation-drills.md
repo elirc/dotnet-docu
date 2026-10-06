@@ -6,13 +6,13 @@ Use this template: inputs, outputs, dependencies, invariants, side effects, fail
 
 Annotate [Envelope.Send](../../../src/NetDocu.Domain/Envelopes/Envelope.cs#L55-L80).  
 Focus: invariant, state transition, idempotency.  
-Self-grade: Basic names `Draft -> Sent`; Solid lists all three preconditions; Strong explains why `Send` is not idempotent and how API retries might behave.
+Self-grade: Basic names `Draft -> Sent`; Solid lists all four preconditions (draft status, a document, a recipient, a field per recipient: `Envelope.cs:57-75`); Strong explains why `Send` is not idempotent and how API retries might behave.
 
 ## Drill 2: Recipient.Sign
 
 Annotate [Recipient.Sign](../../../src/NetDocu.Domain/Envelopes/Recipient.cs#L43-L66).  
 Focus: required field completion and in-memory mutation before persistence.  
-Self-grade: Basic finds required field check; Solid notices declined/signed state guard; Strong proposes a regression test for missing required values.
+Self-grade: Basic finds required field check; Solid notices declined/signed state guard (and that nothing ever sets `Declined`: grep finds no caller that assigns it); Strong proposes a regression test for missing required values.
 
 ## Drill 3: ListEnvelopesQueryHandler
 

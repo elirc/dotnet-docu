@@ -1,8 +1,12 @@
 # NetDocu Upskill Lab
 
-This curriculum turns NetDocu into a training lab for a junior engineer growing toward mid-level and senior judgment. NetDocu is a freshly generated DocuSign-style app: a .NET 8 Web API, layered C# projects, EF Core/PostgreSQL persistence, Identity/JWT auth, and a React/Vite client. The provenance check found an unborn Git repository with no commits, no real issue history, and highly uniform style, so modules 06 and 07 treat contribution practice as a simulated OSS workflow. The strongest teaching areas are clean architecture boundaries, MediatR command/query handlers, domain invariants, EF Core mapping, frontend server-state handling, and test strategy. The biggest risk lesson is that synthetic repos can look orderly while hiding missing authorization depth, partial observability, unproven background infrastructure, and thin negative-path tests.
+This curriculum turns NetDocu into a training lab for a junior engineer growing toward mid-level and senior judgment. NetDocu is a freshly generated DocuSign-style app: a .NET 8 Web API, layered C# projects, EF Core/PostgreSQL persistence, Identity/JWT auth, and a React/Vite client. The repository has a single snapshot commit (`af6bb4d`), no issue history, and highly uniform style, so modules 06 and 07 treat contribution practice as a simulated OSS workflow. The strongest teaching areas are clean architecture boundaries, MediatR command/query handlers, domain invariants, EF Core mapping, frontend server-state handling, and test strategy. The biggest risk lesson is that synthetic repos can look orderly while hiding missing authorization depth, partial observability, unproven background infrastructure, and thin negative-path tests.
 
-Snapshot pin: `HEAD` is unavailable because this repository has no commits. All anchors refer to the current working tree snapshot recorded in [verification-log](08-reference/verification-log.md).
+Snapshot pin: `af6bb4d` (Initial commit: netdocu snapshot). All anchors were re-checked against it on 2026-10-06; see [verification-log](08-reference/verification-log.md).
+
+**What is filled and what is not:** 25 of the 47 files under `docs/upskill/` are one-line TODO stubs (listed at the end of the verification log). Two former stubs are now filled: [domain glossary](01-codebase-cartography/03-domain-glossary.md) and [data model and persistence](03-architecture-and-patterns/02-data-model-and-persistence.md). If a link from a module README lands on a stub, use the routes in the tables below; they only point at filled files.
+
+**Test inventory (counted 2026-10-06):** 3 `[Fact]` tests in `tests/NetDocu.ArchitectureTests/LayerDependencyTests.cs` and 1 `[SkippableFact]` in `tests/NetDocu.Api.IntegrationTests/SigningHappyPathTests.cs`. There are no domain, handler or frontend tests.
 
 ## How To Use This Lab
 

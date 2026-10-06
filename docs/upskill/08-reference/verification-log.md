@@ -1,5 +1,7 @@
 # Verification Log
 
+> **Status note (2026-10-06):** this log is a frozen record of the original documentation pass, which ran before the repository had any commits. The repo now has one commit, `af6bb4d Initial commit: netdocu snapshot`, so the "unborn branch" results below are historical. In the 2026-10-06 refinement every `path#Lx-Ly` anchor in `docs/upskill/` was re-checked statically against `af6bb4d` (file exists, range within file length): `SignEnvelopeCommand.cs#L25-L47` (past end of the 46-line file) was corrected to `#L23-L45`, and `RegisterCommand.cs` and `SigningHappyPathTests.cs` ranges were shifted by one line. No `dotnet`, `npm` or Docker command was re-run in that pass. The commands below were originally run through a machine-local SDK path, shown here as plain `dotnet`.
+
 ## Snapshot
 
 Requested command: `git rev-parse HEAD`
@@ -37,7 +39,7 @@ Result: verified. The inventory included `NetDocu.sln`, `src/NetDocu.Api`, `src/
 
 ### Build
 
-Command: `& 'C:\Users\Owner\.dotnet\dotnet.exe' build NetDocu.sln --no-restore`
+Command: `dotnet build NetDocu.sln --no-restore`
 
 Trimmed output:
 
@@ -56,7 +58,7 @@ Build succeeded.
 
 ### Tests
 
-Command: `& 'C:\Users\Owner\.dotnet\dotnet.exe' test NetDocu.sln --no-build`
+Command: `dotnet test NetDocu.sln --no-build`
 
 Trimmed output:
 
@@ -123,10 +125,9 @@ src/NetDocu.Api/Program.cs#L65-L69 -> ok=True
 
 ## Unfilled Stubs
 
-The suite skeleton is complete. These lower-priority files remain explicitly stubbed:
+The suite skeleton is complete. These lower-priority files remain explicitly stubbed (as of 2026-10-06; the domain glossary and data-model files were filled in that pass):
 
 - `01-codebase-cartography/README.md`
-- `01-codebase-cartography/03-domain-glossary.md`
 - `01-codebase-cartography/04-runtime-and-tooling-map.md`
 - `02-stack-and-language-mastery/README.md`
 - `02-stack-and-language-mastery/01-dotnet-runtime-model.md`
@@ -135,7 +136,6 @@ The suite skeleton is complete. These lower-priority files remain explicitly stu
 - `02-stack-and-language-mastery/04-tooling-and-build-system.md`
 - `03-architecture-and-patterns/README.md`
 - `03-architecture-and-patterns/01-boundaries-and-layers.md`
-- `03-architecture-and-patterns/02-data-model-and-persistence.md`
 - `03-architecture-and-patterns/03-validation-auth-and-permissions.md`
 - `03-architecture-and-patterns/04-side-effects-async-and-reliability.md`
 - `04-code-reading-gym/README.md`

@@ -2,11 +2,11 @@
 
 | Command | Status | Log reference |
 | --- | --- | --- |
-| `git rev-parse HEAD` | Verified failed | No commit exists; see verification log. |
-| `git log --oneline -30` | Verified failed | Unborn branch; see provenance. |
+| `git log --oneline` | Verified 2026-10-06 | One commit: `af6bb4d Initial commit: netdocu snapshot`. The original pass ran before that commit existed; see verification log. |
 | `rg --files` | Verified | Inventory command used. |
-| `& "$env:USERPROFILE\.dotnet\dotnet.exe" build NetDocu.sln --no-restore` | Verified passed | Build output in verification log. |
-| `& "$env:USERPROFILE\.dotnet\dotnet.exe" test NetDocu.sln --no-build` | Verified passed with one skip | Test output in verification log. |
-| `npm run build` in `frontend/` | Verified passed | Frontend output in verification log. |
-| `docker compose config --quiet` | Verified passed | Empty success output. |
-| `dotnet tool run dotnet-ef database update --project .\src\NetDocu.Infrastructure --startup-project .\src\NetDocu.Api` | Inferred | Not run in this documentation pass. |
+| `dotnet build NetDocu.sln` | Verified passed (original pass) | Build output in verification log. |
+| `dotnet test NetDocu.sln --no-build` | Verified passed with one skip (original pass) | 3 architecture tests pass; the integration test skips unless `RUN_TESTCONTAINERS=true`. |
+| `dotnet test tests/NetDocu.ArchitectureTests --filter LayerDependencyTests` | Inferred | Runs only the 3 layer-direction tests; no Docker needed. |
+| `npm run build` in `frontend/` | Verified passed (original pass) | Frontend output in verification log. |
+| `docker compose config --quiet` | Verified passed (original pass) | Empty success output. |
+| `dotnet tool run dotnet-ef database update --project .\src\NetDocu.Infrastructure --startup-project .\src\NetDocu.Api` | Inferred | Not run. The tool manifest is `.config/dotnet-tools.json`; the only migration is `20260610182312_InitialCreate`. |

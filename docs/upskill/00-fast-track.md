@@ -6,8 +6,8 @@ Goal: get one weekend win without pretending you understand the whole repo. You 
 
 | Command | Status | Notes |
 | --- | --- | --- |
-| `& "$env:USERPROFILE\.dotnet\dotnet.exe" build NetDocu.sln --no-restore` | Verified | Build succeeded with 0 warnings and 0 errors. |
-| `& "$env:USERPROFILE\.dotnet\dotnet.exe" test NetDocu.sln --no-build` | Verified | Architecture tests passed; Testcontainers happy path skipped locally because `RUN_TESTCONTAINERS` was not set. |
+| `dotnet build NetDocu.sln` | Verified (original pass) | Build succeeded with 0 warnings and 0 errors. |
+| `dotnet test NetDocu.sln --no-build` | Verified (original pass) | 3 architecture tests passed; the one Testcontainers happy path skipped because `RUN_TESTCONTAINERS` was not set. CI sets `RUN_TESTCONTAINERS: true` (`.github/workflows/ci.yml:38`), so it only runs there or when you set it and have Docker. |
 | `npm run build` from `frontend/` | Verified | TypeScript and Vite production build succeeded. |
 | `docker compose config --quiet` | Verified | Compose file is syntactically valid. |
 | `dotnet tool run dotnet-ef database update --project .\src\NetDocu.Infrastructure --startup-project .\src\NetDocu.Api` | Inferred | Tool manifest exists, but this exact database update was not run in this documentation pass. |
@@ -33,9 +33,11 @@ Start with "register to signed envelope" in [key flows](01-codebase-cartography/
 
 Change the default list `pageSize` for documents from `20` to `25` in [DocumentsController.List](../../src/NetDocu.Api/Controllers/DocumentsController.cs#L14-L25) and [ListDocumentsQuery](../../src/NetDocu.Application/Documents/ListDocumentsQuery.cs#L7-L15). Run the build. Explain why this is a public-contract change even though it is tiny.
 
+**Check:** both defaults must move together. The controller default (`DocumentsController.cs:18`) is what HTTP callers get; the record default (`ListDocumentsQuery.cs:9`) only matters for code that constructs the query without a page size. The frontend's `api.documents()` (`frontend/src/api/client.ts:49`) sends no `pageSize`, so the UI silently starts receiving 25 items. The handler still clamps to 1..100 (`ListDocumentsQuery.cs:22`). Revert the change afterwards.
+
 ## Teach-Back
 
-In five minutes, explain why controllers stay thin here, why `Envelope.Send` belongs in the domain, and why `IdentityService.RefreshAsync` storing plaintext refresh tokens is a security risk even if it works.
+In five minutes, explain why controllers stay thin here, why `Envelope.Send` belongs in the domain, and why `IdentityService.RefreshAsync` looking up plaintext refresh tokens (`IdentityService.cs:53`) is a security risk even if it works.
 
 ## What This Skips
 

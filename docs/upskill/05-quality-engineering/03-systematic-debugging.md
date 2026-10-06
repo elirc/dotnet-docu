@@ -6,7 +6,7 @@ Debugging loop: reproduce, narrow the layer, hypothesize, test cheaply, fix root
 
 **Reproduction:** Send a sign request with one required field omitted.  
 **First question:** Is failure in API binding, handler mapping, or domain invariant?  
-**Narrowing path:** Start at [EnvelopesController.Sign](../../../src/NetDocu.Api/Controllers/EnvelopesController.cs#L38-L40), step into [SignEnvelopeCommandHandler](../../../src/NetDocu.Application/Envelopes/SignEnvelopeCommand.cs#L25-L47), then [Recipient.Sign](../../../src/NetDocu.Domain/Envelopes/Recipient.cs#L43-L66).  
+**Narrowing path:** Start at [EnvelopesController.Sign](../../../src/NetDocu.Api/Controllers/EnvelopesController.cs#L38-L40), step into [SignEnvelopeCommandHandler](../../../src/NetDocu.Application/Envelopes/SignEnvelopeCommand.cs#L23-L45), then [Recipient.Sign](../../../src/NetDocu.Domain/Envelopes/Recipient.cs#L43-L66).  
 **Useful probes:** Breakpoint on `_fields.Any(field => field.Required && !field.IsComplete)`.  
 **Likely root causes:** Client sent wrong field id; field value blank; server selected unexpected recipient.  
 **Regression test to add:** API test omitting date field expects 409 problem details.  
@@ -24,7 +24,7 @@ Debugging loop: reproduce, narrow the layer, hypothesize, test cheaply, fix root
 
 ## Scenario: Frontend Shows Signed But Server Rejects
 
-**Reproduction:** Click only one signature field and call complete.  
+**Reproduction:** You cannot do this from the UI: the Complete button is disabled until every field has a `signedValue` (`SigningPage.tsx:21,53`). Reproduce with a direct `POST /api/v1/envelopes/{id}/sign` whose `fields` array omits the date field.  
 **First question:** Is UI state complete or server invariant failing?  
 **Narrowing path:** Check `allSigned` in [SigningPage](../../../frontend/src/features/signing/SigningPage.tsx#L21-L25), then [api.signEnvelope](../../../frontend/src/api/client.ts#L53-L55).  
 **Useful probes:** Browser network panel, React Query devtools, server problem details.  
@@ -36,10 +36,11 @@ Debugging loop: reproduce, narrow the layer, hypothesize, test cheaply, fix root
 
 **Reproduction:** Add an Infrastructure reference to Domain in a scratch branch.  
 **First question:** Is this caught by compile, architecture tests, or review?  
+**Answer to verify statically:** compile. `NetDocu.Infrastructure.csproj:5` already references Domain, so the new edge is a circular project reference and the build fails before `LayerDependencyTests` can run. The leak that actually gets through is semantic: Application references `Microsoft.EntityFrameworkCore` (`NetDocu.Application.csproj:11`) and exposes `DbSet<T>` from `IAppDbContext`, which no current test forbids.  
 **Narrowing path:** Read [LayerDependencyTests](../../../tests/NetDocu.ArchitectureTests/LayerDependencyTests.cs#L8-L36).  
 **Useful probes:** `dotnet test --filter LayerDependencyTests`.  
 **Likely root causes:** Project reference was added casually; static guard missing semantic rule.  
-**Regression test to add:** Existing test already catches project-level references.  
+**Regression test to add:** If you want a guard that adds value, assert that `NetDocu.Domain` references no `Microsoft.EntityFrameworkCore` assembly, or decide explicitly that Application may.  
 **Senior lesson:** Architecture tests catch dependency direction, not bad abstractions.
 
 ## Scenario: Error Response Missing Field Detail

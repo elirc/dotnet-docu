@@ -28,7 +28,7 @@ Use this for changes such as recipient signing tokens, refresh-token hashing, or
 
 | Section | Prompt |
 | --- | --- |
-| Problem | What fails today? Anchor it, for example [SignEnvelopeCommandHandler](../../../src/NetDocu.Application/Envelopes/SignEnvelopeCommand.cs#L25-L47). |
+| Problem | What fails today? Anchor it, for example [SignEnvelopeCommandHandler](../../../src/NetDocu.Application/Envelopes/SignEnvelopeCommand.cs#L23-L45). |
 | Constraints | Security, compatibility, migration, tests, rollout. |
 | Options | At least two viable designs and what each commits the team to. |
 | Recommendation | Why this option now. |

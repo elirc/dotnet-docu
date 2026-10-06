@@ -9,7 +9,7 @@
 | `NetDocu.Domain` | Entities, invariants, state transitions | Persistence, current user, HTTP, Identity | [Envelope](../../../src/NetDocu.Domain/Envelopes/Envelope.cs#L5-L113), [Recipient](../../../src/NetDocu.Domain/Envelopes/Recipient.cs#L5-L67) |
 | `NetDocu.Infrastructure` | EF Core, Identity, JWT issuing, file storage, clock | Controllers, UI, product decisions outside infrastructure | [AppDbContext](../../../src/NetDocu.Infrastructure/Persistence/AppDbContext.cs#L12-L124), [IdentityService](../../../src/NetDocu.Infrastructure/Auth/IdentityService.cs#L15-L94) |
 | `frontend` | React routes, auth context, server-state queries, signing UI | Server trust decisions | [App](../../../frontend/src/App.tsx#L15-L35), [api client](../../../frontend/src/api/client.ts#L19-L56) |
-| `tests` | Architecture and API happy-path coverage | Product code | [LayerDependencyTests](../../../tests/NetDocu.ArchitectureTests/LayerDependencyTests.cs#L8-L36), [SigningHappyPathTests](../../../tests/NetDocu.Api.IntegrationTests/SigningHappyPathTests.cs#L10-L64) |
+| `tests` | Architecture and API happy-path coverage | Product code | [LayerDependencyTests](../../../tests/NetDocu.ArchitectureTests/LayerDependencyTests.cs#L8-L36), [SigningHappyPathTests](../../../tests/NetDocu.Api.IntegrationTests/SigningHappyPathTests.cs#L10-L65) |
 
 ## Runtime Boundaries
 

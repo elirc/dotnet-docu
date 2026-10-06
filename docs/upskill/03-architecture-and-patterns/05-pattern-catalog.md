@@ -64,7 +64,8 @@
 **Failure modes:** Mock behavior drifts from server behavior; auth flow ignores refresh tokens.  
 **Use when:** Early product scaffolding and demos.  
 **Avoid when:** Contract correctness matters; replace with generated clients or contract tests.  
-**Drill:** Compare mock `AuthResponse` to real [AuthResponse](../../../src/NetDocu.Application/Auth/AuthModels.cs#L3-L5).
+**Drill:** Compare mock `AuthResponse` to real [AuthResponse](../../../src/NetDocu.Application/Auth/AuthModels.cs#L3-L5).  
+**Check:** the mock returns `{ token, user }` (`client.ts:114-121`); the server returns `Token`, `RefreshToken`, `User` (`AuthModels.cs:5`). Status drifts too: the frontend `EnvelopeStatus` type (`frontend/src/api/types.ts:1`) allows `viewed` and `declined` but not `voided`, while the server lowercases its enum Draft/Sent/Completed/Voided (`EnvelopeStatus.cs`, `EnvelopeDtos.cs:33`). The dashboard mock's `awaitingMe` counts `viewed` envelopes (`client.ts:126`), a state the live API never returns.
 
 ## Pattern: Correlation ID Middleware
 
@@ -86,4 +87,5 @@
 **Failure modes:** It checks project references, not semantic leaks or DTO coupling.  
 **Use when:** Clean architecture or modular monolith boundaries matter.  
 **Avoid when:** Never as a substitute for review; it is a tripwire, not judgment.  
-**Drill:** Propose one semantic boundary leak this test would not catch.
+**Drill:** Propose one semantic boundary leak this test would not catch.  
+**Check:** one that exists today: `IAppDbContext` (`Application/Abstractions/IAppDbContext.cs`) exposes EF `DbSet<T>`, so Application depends on `Microsoft.EntityFrameworkCore` (`NetDocu.Application.csproj:11`). The test only rejects references to the three sibling projects.
